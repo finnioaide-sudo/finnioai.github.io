@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSolutions | Intelligente Digitale Lösungen</title>
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 20px 100px 20px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--secondary);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 50px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--surface);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+            border-color: #bfdbfe;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--surface);
+            padding: 90px 20px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-form {
+            background-color: var(--surface);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: #1e293b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Floating AI Chatbot Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+            font-family: inherit;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+            transition: var(--transition);
+        }
+
+        .chat-button:hover {
+            transform: scale(1.05);
+            background-color: var(--primary-dark);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .chat-window.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .chat-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .chat-status {
+            font-size: 0.75rem;
+            color: #44de22;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chat-status::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #44de22;
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #f8fafc;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg.bot {
+            background-color: #fff;
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .msg.user {
+            background-color: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .chat-send-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav ul { display: none; } /* Standard Mobile Menu Simplification */
+            .chat-window { width: calc(100vw - 40px); right: -10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">⚡ Smart<span>Solutions</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Leistungen</a></li>
+                    <li><a href="#about">Über Uns</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1>Wir machen Technik einfach.</h1>
+            <p>Automatisierung, digitale Assistenzsysteme und maßgeschneiderte Lösungen für Ihren Workflow – effizient, modern und diskret.</p>
+            <a href="#contact" class="cta-button">Jetzt unverbindlich anfragen</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Unsere digitalen Leistungen</h2>
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>KI- & Bot-Integration</h3>
+                <p>Wir richten intelligente, automatisierte Chat-Systeme für Ihre Webseite oder Ihren Kundenservice ein, damit Standardfragen rund um die Uhr beantwortet werden.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <h3>Prozess-Optimierung</h3>
+                <p>Strukturierung von digitalen Arbeitsabläufen in Tools wie ClickUp, Notion oder Trello. Wir verwandeln Zettelchaos in automatisierte, zeitsparende Systeme.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-icon">📱</div>
+                <h3>Digital-Support</h3>
+                <p>Individuelle Unterstützung bei technischen Fragen, Software-Einrichtungen, Datensicherungen oder dem Aufbau Ihrer Social-Media-Präsenz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <h2 class="section-title">Wer wir sind</h2>
+            <p>Hinter SmartSolutions steht ein technikbegeistertes Team, das sich darauf spezialisiert hat, moderne Webtechnologien und künstliche Intelligenz für jeden zugänglich zu machen.</p>
+            <p>Wir arbeiten absolut ergebnisorientiert. Für uns zählen keine komplizierten Fachbegriffe oder starre Strukturen, sondern funktionierende, verlässliche Lösungen, die Ihnen im Alltag echte Zeit einsparen.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Kontaktieren Sie uns</h2>
+        <p>Lassen Sie uns wissen, bei welchem Projekt wir Sie unterstützen können. Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+    
+        <form class="contact-form" action="https://formsubmit.co/finnio.ai.de@gmail.com" method="POST">
+            <div class="form-group">
+                <label for="email">Ihre E-Mail-Adresse</label>
+                <input type="email" id="email" name="email" required placeholder="name@beispiel.de">
+            </div>
+        
+            <div class="form-group">
+                <label for="message">Ihr Anliegen / Projektbeschreibungen</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Wie können wir Ihnen helfen?"></textarea>
+            </div>
+        
+            <button type="submit" class="submit-btn">Nachricht senden</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SmartSolutions. Alle Rechte vorbehalten. | Design & Code unabhängig umgesetzt.</p>
+    </footer>
+
+    <!-- Floating AI Chatbot Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" id="chatBtn">💬</div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>Digital-Assistent</h4>
+                <div class="chat-status">Online</div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">Hallo! Ich bin der automatisierte Assistent von SmartSolutions. Wie kann ich Ihnen heute helfen? (Tippe z.B. "Leistungen", "Preise" oder "Kontakt")</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Nachricht schreiben...">
+                <button class="chat-send-btn" id="sendBtn">Senden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactive Chatbot and UI -->
+    <script>
+        const chatBtn = document.getElementById('chatBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // Toggle Chat Window
+        chatBtn.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+            if(chatWindow.classList.contains('active')) {
+                chatInput.focus();
+            }
+        });
+
+        // Send Message Function
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // User Message
+            appendMessage(text, 'user');
+            chatInput.value = '';
+
+            // Simulate Bot Typing/Response
+            setTimeout(() => {
+                const reply = getBotReply(text);
+                appendMessage(reply, 'bot');
+            }, 600);
+        }
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('msg', sender);
+            msgDiv.innerText = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Simple Rule-Based Smart Assistant Reply Logic
+        function getBotReply(inputText) {
+            const query = inputText.toLowerCase();
+            
+            if (query.includes('leistung') || query.includes('angebot') || query.includes('was macht ihr')) {
+                return "Wir bieten KI- & Bot-Integrationen, Prozessoptimierung (z.B. mit ClickUp) und allgemeinen Digital-Support für Webseiten und Social Media an.";
+            }
+            if (query.includes('preis') || query.includes('kosten') || query.includes('geld')) {
+                return "Da jedes Projekt individuell ist, passen wir unsere Preise flexibel an den Aufwand an. Schreiben Sie uns einfach eine Nachricht über das Kontaktformular für ein unverbindliches Angebot!";
+            }
+            if (query.includes('kontakt') || query.includes('mail') || query.includes('schreiben')) {
+                return "Sie können uns ganz einfach über das Formular auf dieser Webseite kontaktieren. Wir antworten in der Regel innerhalb von 24 Stunden.";
+            }
+            if (query.includes('hallo') || query.includes('hi') || query.includes('guten tag')) {
+                return "Hallo! Freut mich, dass Sie uns schreiben. Wie kann ich Ihnen bei Ihrem digitalen Projekt helfen?";
+            }
+            if (query.includes('clickup')) {
+                return "Ja, wir nutzen und strukturieren ClickUp professionell! Wir können Ihnen helfen, Workflows und Aufgaben-Zentralen dort perfekt einzurichten.";
+            }
+            
+            return "Das ist eine interessante Frage! Da ich ein automatisierter Assistent bin, kann ich hierzu keine genaue Auskunft geben. Bitte nutzen Sie unser Kontaktformular, damit unser Team Ihnen direkt antworten kann.";
+        }
+
+        // Event Listeners for Input
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
